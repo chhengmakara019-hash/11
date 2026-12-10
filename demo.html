@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PalmVision AI | ប្រព័ន្ធចុះវត្តមាន</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PalmVision AI home">
+      <span class="brand-mark">✋</span>
+      <span>PalmVision <span>AI</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#">ទំព័រដើម</a>
+      <a href="#">ការចុះវត្តមាន</a>
+      <a href="#">ប្រវត្តិវត្តមាន</a>
+      <a href="#">គណនី</a>
+      <a href="#">សំណួរជំនួយ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" type="button" onclick="setLanguage('EN')">EN</button>
+      <button class="lang active" type="button" onclick="setLanguage('ខ្មែរ')">ខ្មែរ</button>
+      <button class="login" type="button" onclick="alert('មុខងារចូលគណនី')">ចូលគណនី</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>វត្តមាន</h1>
+    <p>ប្រព័ន្ធចុះបញ្ជីវត្តមានដោយប្រើបច្ចេកវិទ្យា PalmVision AI ដើម្បីធ្វើឱ្យការគ្រប់គ្រងវត្តមានកាន់តែងាយស្រួល និងមានប្រសិទ្ធភាព។</p>
+  </section>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Attendance mode">
+      <button class="tab active" id="timeTab" role="tab" aria-selected="true" onclick="switchMode('time')">កត់ត្រាវត្តមាន</button>
+      <button class="tab" id="scanTab" role="tab" aria-selected="false" onclick="switchMode('scan')">រូបស្កេនដៃ</button>
+    </div>
+
+    <section class="cards" id="timeMode">
+      <article class="card">
+        <h2>វត្តមានព្រឹក</h2>
+        <div class="field">
+          <label for="morningName">ឈ្មោះ (ប្រើប្រាស់)</label>
+          <input id="morningName" type="text" autocomplete="name">
+        </div>
+        <div class="date-row">
+          <div class="field">
+            <label for="morningDate">ថ្ងៃចុះវត្តមាន</label>
+            <input id="morningDate" type="date">
+          </div>
+          <div class="field">
+            <label for="morningTime">ម៉ោងចុះវត្តមាន</label>
+            <input id="morningTime" type="time">
+          </div>
+        </div>
+        <label class="remember">
+          <input type="checkbox"> ចងចាំព័ត៌មានវត្តមាន
+        </label>
+      </article>
+
+      <article class="card">
+        <h2>វត្តមានល្ងាច</h2>
+        <div class="field">
+          <label for="eveningName">ឈ្មោះ (ប្រើប្រាស់)</label>
+          <input id="eveningName" type="text" autocomplete="name">
+        </div>
+        <div class="date-row">
+          <div class="field">
+            <label for="eveningDate">ថ្ងៃចុះវត្តមាន</label>
+            <input id="eveningDate" type="date">
+          </div>
+          <div class="field">
+            <label for="eveningTime">ម៉ោងចុះវត្តមាន</label>
+            <input id="eveningTime" type="time">
+          </div>
+        </div>
+        <label class="remember">
+          <input type="checkbox"> ចងចាំព័ត៌មានវត្តមាន
+        </label>
+      </article>
+    </section>
+
+    <section class="cards hidden" id="scanMode">
+      <article class="card">
+        <h2>វត្តមានព្រឹក</h2>
+        <div class="field">
+          <label for="morningScanName">ឈ្មោះ (ប្រើប្រាស់)</label>
+          <input id="morningScanName" type="text">
+        </div>
+        <div class="scan-label">រូបស្កេនដៃ</div>
+        <div class="scan-wrap" aria-label="Hand scan illustration">
+          <svg class="hand" viewBox="0 0 150 220" role="img" aria-label="Outline of a hand">
+            <path d="M73 205 C70 174 66 150 52 132 L31 103 C23 91 27 78 37 74 C47 70 54 78 61 88 L70 101 L69 49 C69 36 77 30 84 35 C90 38 90 45 90 53 L91 91 L96 30 C97 18 105 14 112 19 C118 23 117 31 116 40 L112 93 L121 47 C124 36 132 34 138 39 C144 44 141 52 139 61 L128 116 C123 139 124 169 126 205"/>
+            <path d="M90 91 L91 53 M112 93 L116 40 M128 116 L139 61"/>
+          </svg>
+        </div>
+        <button class="scan-btn" onclick="scanHand('morningStatus')">ស្កេនវត្តមាន</button>
+        <p class="status" id="morningStatus" aria-live="polite"></p>
+      </article>
+
+      <article class="card">
+        <h2>វត្តមានល្ងាច</h2>
+        <div class="field">
+          <label for="eveningScanName">ឈ្មោះ (ប្រើប្រាស់)</label>
+          <input id="eveningScanName" type="text">
+        </div>
+        <div class="scan-label">រូបស្កេនដៃ</div>
+        <div class="scan-wrap" aria-label="Hand scan illustration">
+          <svg class="hand" viewBox="0 0 150 220" role="img" aria-label="Outline of a hand">
+            <path d="M73 205 C70 174 66 150 52 132 L31 103 C23 91 27 78 37 74 C47 70 54 78 61 88 L70 101 L69 49 C69 36 77 30 84 35 C90 38 90 45 90 53 L91 91 L96 30 C97 18 105 14 112 19 C118 23 117 31 116 40 L112 93 L121 47 C124 36 132 34 138 39 C144 44 141 52 139 61 L128 116 C123 139 124 169 126 205"/>
+            <path d="M90 91 L91 53 M112 93 L116 40 M128 116 L139 61"/>
+          </svg>
+        </div>
+        <button class="scan-btn" onclick="scanHand('eveningStatus')">ស្កេនវត្តមាន</button>
+        <p class="status" id="eveningStatus" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>© 2026 PalmVision AI. All rights reserved.</footer>
+
+  <script>
+    function switchMode(mode) {
+      const time = mode === 'time';
+      document.getElementById('timeMode').classList.toggle('hidden', !time);
+      document.getElementById('scanMode').classList.toggle('hidden', time);
+      document.getElementById('timeTab').classList.toggle('active', time);
+      document.getElementById('scanTab').classList.toggle('active', !time);
+      document.getElementById('timeTab').setAttribute('aria-selected', String(time));
+      document.getElementById('scanTab').setAttribute('aria-selected', String(!time));
+    }
+
+    function scanHand(statusId) {
+      const status = document.getElementById(statusId);
+      status.textContent = 'កំពុងរៀបចំការស្កេន...';
+      window.setTimeout(() => {
+        status.textContent = 'នេះជាគំរូបង្ហាញប៉ុណ្ណោះ — ត្រូវភ្ជាប់ឧបករណ៍ស្កេនដៃ ដើម្បីប្រើប្រាស់ពិតប្រាកដ។';
+      }, 700);
+    }
+
+    function setLanguage(language) {
+      document.querySelectorAll('.lang').forEach(button => {
+        button.classList.toggle('active', button.textContent.trim() === language);
+      });
+    }
+
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const localTime = now.toTimeString().slice(0, 5);
+    ['morningDate', 'eveningDate'].forEach(id => document.getElementById(id).value = localDate);
+    ['morningTime', 'eveningTime'].forEach(id => document.getElementById(id).value = localTime);
+  </script>
+</body>
+</html>
